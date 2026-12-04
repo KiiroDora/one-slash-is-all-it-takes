@@ -8,6 +8,9 @@ public class VisualController : MonoBehaviour
     public GameObject cardPrefab;
     public Transform playerHand;
 
+    public int maxSelectableCards = 3;
+    public List<SpellCard> selectedCards;
+
     public static VisualController Instance {get; private set;}
 
 
@@ -25,7 +28,7 @@ public class VisualController : MonoBehaviour
 
     void Start()
     {
-        
+        selectedCards = new();
     }
 
     public void CreateCard(SpellCard card)
@@ -40,28 +43,22 @@ public class VisualController : MonoBehaviour
         cardButton.onClick.AddListener( () => {
             if (!card.isSelected)
             {
-                GameController.Instance.SelectCard(card);
+                SelectCard(card);
             }
             else
             {
-                GameController.Instance.DeselectCard(card);
+                DeselectCard(card);
             }
         });
     }
 
     public void InitializeCardsInHand()  // TODO: replace with draw 5 from deck when deck system is implemented
     {
-    /*  new AddCard(Random.Range(2, 5)),
-        new AddCard(Random.Range(2, 5)),
-        new MultiplyCard(Random.Range(1, 2)),
-        new DivideCard(Random.Range(1, 2)),
-        new SubstractCard(Random.Range(2, 5)), */
-
-        CreateCard(new MultiplyCard(1));
-        CreateCard(new MultiplyCard(1));
-        CreateCard(new MultiplyCard(1));
-        CreateCard(new MultiplyCard(1));
-        CreateCard(new MultiplyCard(1));
+        CreateCard(new AddCard(Random.Range(2, 5)));
+        CreateCard(new AddCard(Random.Range(2, 5)));
+        CreateCard(new MultiplyCard(Random.Range(1, 2)));
+        CreateCard(new DivideCard(Random.Range(1, 2)));
+        CreateCard(new SubstractCard(Random.Range(2, 5)));
     }
 
     public void RemoveCard(SpellCard card)
@@ -88,6 +85,37 @@ public class VisualController : MonoBehaviour
         foreach (SpellCard card in cards) 
         {
             RemoveCard(card);
+        }
+    }
+
+    public void SelectCard(SpellCard card)
+    {
+        if (!GameController.Instance.cards.Contains(card))
+        {
+            Debug.Log("hangi kart amk");
+            return;
+        }
+
+        if(selectedCards.Count < maxSelectableCards) 
+        {
+            selectedCards.Add(card);
+            card.isSelected = true;
+            card.gameObject.GetComponent<Button>().image.color = Color.red;
+        }
+
+        else
+        {
+            Debug.Log("Already picked maximum amount of cards.");
+        }
+    }
+
+    public void DeselectCard(SpellCard card)
+    {
+        if(selectedCards.Count > 0) 
+        {
+            selectedCards.Remove(card);
+            card.isSelected = false;
+            card.gameObject.GetComponent<Button>().image.color = Color.blue;
         }
     }
 }

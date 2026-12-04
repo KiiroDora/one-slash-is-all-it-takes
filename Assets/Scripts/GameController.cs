@@ -15,9 +15,6 @@ public class GameController : MonoBehaviour
     public List<SpellCard> cards;
     public int maxHandsize = 5;
 
-    public int maxSelectableCards = 3;
-    public List<SpellCard> selectedCards;
-
     public static GameController Instance {get; private set;}
 
 
@@ -36,7 +33,6 @@ public class GameController : MonoBehaviour
     void Start()
     {
         turnCount = 0;
-        selectedCards = new();
         cards = new();
 
         StartCoroutine(ChangePhase(Phase.INITIALIZE));
@@ -90,9 +86,9 @@ public class GameController : MonoBehaviour
         if (turnCount > 0)
         {
             Debug.Log("Turn " + turnCount);
-            VisualController.Instance.CreateCard(new AddCard(1));  // TODO: add random drawing
-            VisualController.Instance.CreateCard(new SubstractCard(2));
-            VisualController.Instance.CreateCard(new AddCard(1));
+            VisualController.Instance.CreateCard(new AddCard(Random.Range(2, 5)));  // TODO: add decks and drawing
+            VisualController.Instance.CreateCard(new SubstractCard(Random.Range(2, 5)));
+            VisualController.Instance.CreateCard(new MultiplyCard(Random.Range(1, 2)));
         }
         turnCount++;
 
@@ -127,7 +123,7 @@ public class GameController : MonoBehaviour
 
     public IEnumerator SubmitCards()
     {
-        if (selectedCards.Count != maxSelectableCards) 
+        if (VisualController.Instance.selectedCards.Count != VisualController.Instance.maxSelectableCards) 
         { 
             Debug.Log("Not Enough Cards Selected.");
             yield return null;
@@ -138,13 +134,13 @@ public class GameController : MonoBehaviour
             yield return new WaitForSecondsRealtime(0.5f);  // wait for anim
 
             int currentDamage = player.baseDmg;
-            foreach (SpellCard card in selectedCards)
+            foreach (SpellCard card in VisualController.Instance.selectedCards)
             {
                 currentDamage = card.ProcessCard(currentDamage);
                 VisualController.Instance.RemoveCard(card);
             }
 
-            selectedCards.Clear();
+            VisualController.Instance.selectedCards.Clear();
 
             if (!enemy.GetHurt(currentDamage))
             {
@@ -163,37 +159,6 @@ public class GameController : MonoBehaviour
     public void RunSubmitCards()
     {
         StartCoroutine(SubmitCards());
-    }
-
-    public void SelectCard(SpellCard card)
-    {
-        if (!cards.Contains(card))
-        {
-            Debug.Log("hangi kart amk");
-            return;
-        }
-
-        if(selectedCards.Count < maxSelectableCards) 
-        {
-            selectedCards.Add(card);
-            card.isSelected = true;
-            Debug.Log("added " + card.cardType + ", POW " + card.powerLevel);
-        }
-
-        else
-        {
-            Debug.Log("Already picked maximum amount of cards.");
-        }
-    }
-
-    public void DeselectCard(SpellCard card)
-    {
-        if(selectedCards.Count > 0) 
-        {
-            selectedCards.Remove(card);
-            card.isSelected = false;
-            Debug.Log("removed " + card.cardType + ", POW " + card.powerLevel);
-        }
     }
 
     public void SnitchCards()  // debug function to see if card gameobject and card list is synced

@@ -12,6 +12,9 @@ public class GameController : MonoBehaviour
     public PlayerFighter player;
     public BaseEnemy enemy;
 
+    public List<SpellCard> cards;
+    public int maxHandsize = 5;
+
     public int maxSelectableCards = 3;
     public List<SpellCard> selectedCards;
 
@@ -34,6 +37,7 @@ public class GameController : MonoBehaviour
     {
         turnCount = 0;
         selectedCards = new();
+        cards = new();
 
         StartCoroutine(ChangePhase(Phase.INITIALIZE));
     }
@@ -65,10 +69,10 @@ public class GameController : MonoBehaviour
 
     public IEnumerator Initialize()
     {
-        player = new PlayerFighter(cards:InitCards(), maxHandsize:5, baseDmg:1);
-        enemy = new BaseEnemy(maxEnemyHp:5, baseDmg:2);
+        player = new PlayerFighter(baseDmg:1);
+        enemy = new BaseEnemy(maxEnemyHp:5, baseDmg:1);
 
-        VisualController.Instance.CreateAllCardsInHand();
+        VisualController.Instance.InitializeCardsInHand();
         // TODO: create enemy and player visuals
         // TODO: create enemy HP bar
         Debug.Log("initialization complete");
@@ -86,16 +90,13 @@ public class GameController : MonoBehaviour
         if (turnCount > 0)
         {
             Debug.Log("Turn " + turnCount);
-            VisualController.Instance.CreateCard(new AddCard(5));  // TODO: add random drawing
+            VisualController.Instance.CreateCard(new AddCard(1));  // TODO: add random drawing
             VisualController.Instance.CreateCard(new SubstractCard(2));
             VisualController.Instance.CreateCard(new AddCard(1));
         }
         turnCount++;
 
-        VisualController.Instance.ResetCardsInHand();
         // TODO: Visuals -> update base dmg and enemy hp
-
-        // return null;  // wait for card selection
     }
 
     public IEnumerator EnemyTurn()
@@ -105,7 +106,6 @@ public class GameController : MonoBehaviour
         yield return new WaitForSeconds(0.5f);  // wait for anim
 
         bool result = player.GetHurt(enemy.baseDmg);
-        VisualController.Instance.ResetCardsInHand();
 
         if (!result)
         {
@@ -123,18 +123,6 @@ public class GameController : MonoBehaviour
         string winlose = didWin ? "win" : "lose";
         Debug.Log("OVERKILL " + winlose);
         return null;
-    }
-    
-    List<SpellCard> InitCards()  // TODO: actually auto generate cards
-    {
-        return new List<SpellCard>
-        {
-            new AddCard(Random.Range(2, 5)),
-            new AddCard(Random.Range(2, 5)),
-            new MultiplyCard(Random.Range(1, 2)),
-            new DivideCard(Random.Range(1, 2)),
-            new SubstractCard(Random.Range(2, 5)),
-        };
     }
 
     public IEnumerator SubmitCards()
@@ -179,7 +167,7 @@ public class GameController : MonoBehaviour
 
     public void SelectCard(SpellCard card)
     {
-        if (!player.cards.Contains(card))
+        if (!cards.Contains(card))
         {
             Debug.Log("hangi kart amk");
             return;
@@ -205,6 +193,15 @@ public class GameController : MonoBehaviour
             selectedCards.Remove(card);
             card.isSelected = false;
             Debug.Log("removed " + card.cardType + ", POW " + card.powerLevel);
+        }
+    }
+
+    public void SnitchCards()  // debug function to see if card gameobject and card list is synced
+    {
+        Debug.Log("Current Hand:\n");
+        foreach (SpellCard card in cards)
+        {
+            Debug.Log("- " + card.cardType + " " + card.powerLevel);
         }
     }
 }

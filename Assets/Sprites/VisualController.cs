@@ -30,6 +30,7 @@ public class VisualController : MonoBehaviour
 
     public void CreateCard(SpellCard card)
     {
+        GameController.Instance.cards.Add(card);
         GameObject cardObject = Instantiate(cardPrefab, playerHand);
         card.gameObject = cardObject;  // linking card class and gameobject in this way
         Button cardButton = cardObject.AddComponent<Button>();
@@ -48,51 +49,45 @@ public class VisualController : MonoBehaviour
         });
     }
 
-    public void CreateAllCardsInHand()
+    public void InitializeCardsInHand()  // TODO: replace with draw 5 from deck when deck system is implemented
     {
-        List<SpellCard> cards = new(GameController.Instance.player.cards);
-        foreach (SpellCard card in cards)
-        {
-            CreateCard(card);
-        }
+    /*  new AddCard(Random.Range(2, 5)),
+        new AddCard(Random.Range(2, 5)),
+        new MultiplyCard(Random.Range(1, 2)),
+        new DivideCard(Random.Range(1, 2)),
+        new SubstractCard(Random.Range(2, 5)), */
 
-        GameController.Instance.player.cards = cards;
+        CreateCard(new MultiplyCard(1));
+        CreateCard(new MultiplyCard(1));
+        CreateCard(new MultiplyCard(1));
+        CreateCard(new MultiplyCard(1));
+        CreateCard(new MultiplyCard(1));
     }
 
     public void RemoveCard(SpellCard card)
     {
         GameObject cardToRemove = card.gameObject;
-        GameController.Instance.player.cards.Remove(card);
+        GameController.Instance.cards.Remove(card);
         Destroy(cardToRemove);
     }
 
     public void RemoveCardsRange(int startIndex, int endIndex)
     {
-        List<SpellCard> cards = new(GameController.Instance.player.cards);
+        List<SpellCard> cards = new(GameController.Instance.cards);
         
         for (int i = startIndex; i < endIndex; i++)
         {
             Debug.Log(cards[i] + "gitti");
             RemoveCard(cards[i]);
         }
-
-        GameController.Instance.player.cards = cards;
     }
 
     public void RemoveAllCardsInHand()
     {
-        List<SpellCard> cards = new(GameController.Instance.player.cards);
+        List<SpellCard> cards = new(GameController.Instance.cards);
         foreach (SpellCard card in cards) 
         {
             RemoveCard(card);
         }
-
-        GameController.Instance.player.cards = cards;
-    }
-
-    public void ResetCardsInHand()
-    {
-        RemoveAllCardsInHand();
-        CreateAllCardsInHand();
     }
 }

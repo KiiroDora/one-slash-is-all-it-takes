@@ -13,7 +13,6 @@ public class GameController : MonoBehaviour
     public BaseEnemy enemy;
 
     public List<SpellCard> cards;
-    public int maxHandsize = 5;
 
     public static GameController Instance {get; private set;}
 
@@ -32,8 +31,8 @@ public class GameController : MonoBehaviour
 
     void Start()
     {
-        turnCount = 0;
         cards = new();
+        player = new PlayerFighter(baseDmg:1);
 
         StartCoroutine(ChangePhase(Phase.INITIALIZE));
     }
@@ -65,14 +64,15 @@ public class GameController : MonoBehaviour
 
     public IEnumerator Initialize()
     {
-        player = new PlayerFighter(baseDmg:1);
-        enemy = new BaseEnemy(maxEnemyHp:5, baseDmg:1);
-
         VisualController.Instance.InitializeCardsInHand();
-        // TODO: create enemy and player visuals
+
+        enemy = new BaseEnemy(maxEnemyHp:5, baseDmg:1);
+        // TODO: load new enemy visual when one dies
         // TODO: create enemy HP bar
+        
         Debug.Log("initialization complete");
 
+        turnCount = 1;
         // TODO: reset all other necessary variables
         return ChangePhase(Phase.PLAYER_TURN);
     }
@@ -83,7 +83,7 @@ public class GameController : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);  // wait for anim
 
-        if (turnCount > 0)
+        if (turnCount > 1)
         {
             Debug.Log("Turn " + turnCount);
             VisualController.Instance.CreateCard(new AddCard(Random.Range(2, 5)));  // TODO: add decks and drawing
@@ -166,10 +166,14 @@ public class GameController : MonoBehaviour
             {
                 VisualController.Instance.playerAnimator.SetBool("IsAttack", true);
                 yield return new WaitForSecondsRealtime(0.1f);  // wait for anim
+                VisualController.Instance.spellAnimator.SetInteger("Fire", 1);
+                yield return new WaitForSecondsRealtime(0.2f); 
+                VisualController.Instance.spellAnimator.SetInteger("Fire", 0);
                 VisualController.Instance.enemyAnimator.SetBool("IsHurt", true);
                 yield return new WaitForSecondsRealtime(0.4f);  // wait for anim
                 VisualController.Instance.enemyAnimator.SetBool("IsHurt", false);
                 VisualController.Instance.playerAnimator.SetBool("IsAttack", false);
+                
 
                 yield return ChangePhase(Phase.ENEMY_TURN);
             }

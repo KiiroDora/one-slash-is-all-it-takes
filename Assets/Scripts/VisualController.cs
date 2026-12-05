@@ -13,6 +13,7 @@ public class VisualController : MonoBehaviour
 
     public Animator playerAnimator;
     public Animator enemyAnimator;
+    public Animator spellAnimator;
 
     public static VisualController Instance {get; private set;}
 

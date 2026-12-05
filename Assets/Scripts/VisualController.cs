@@ -11,6 +11,9 @@ public class VisualController : MonoBehaviour
     public int maxSelectableCards = 3;
     public List<SpellCard> selectedCards;
 
+    public Animator playerAnimator;
+    public Animator enemyAnimator;
+
     public static VisualController Instance {get; private set;}
 
 

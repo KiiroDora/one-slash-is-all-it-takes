@@ -99,7 +99,12 @@ public class GameController : MonoBehaviour
     {
         Debug.Log("ENEMY TURN");
 
-        yield return new WaitForSeconds(0.5f);  // wait for anim
+        VisualController.Instance.enemyAnimator.SetBool("IsAttack", true);
+        yield return new WaitForSeconds(0.65f);  // wait for anim
+        VisualController.Instance.playerAnimator.SetBool("IsHurt", true);
+        yield return new WaitForSeconds(0.4f);  // wait for anim
+        VisualController.Instance.playerAnimator.SetBool("IsHurt", false);
+        VisualController.Instance.enemyAnimator.SetBool("IsAttack", false);
 
         bool result = player.GetHurt(enemy.baseDmg);
 
@@ -116,8 +121,8 @@ public class GameController : MonoBehaviour
 
     public IEnumerator Conclude(bool didWin)
     {
-        string winlose = didWin ? "win" : "lose";
-        Debug.Log("OVERKILL " + winlose);
+        string winlose = didWin ? "WON" : "LOST";
+        Debug.Log("YOU " + winlose);
         return null;
     }
 
@@ -131,8 +136,6 @@ public class GameController : MonoBehaviour
 
         else 
         {
-            yield return new WaitForSecondsRealtime(0.5f);  // wait for anim
-
             int currentDamage = player.baseDmg;
             foreach (SpellCard card in VisualController.Instance.selectedCards)
             {
@@ -145,12 +148,29 @@ public class GameController : MonoBehaviour
             if (!enemy.GetHurt(currentDamage))
             {
                 int overkillAmount = currentDamage - enemy.enemyHp;
-                Debug.Log("Overkill by: " + overkillAmount);
+                if (overkillAmount <= 0)
+                {
+                    Debug.Log("Killed enemy (no overkill)");
+                }
+                else 
+                {
+                    Debug.Log("Overkill by: " + overkillAmount);
+                }
+                
+                yield return new WaitForSecondsRealtime(0.5f);  // wait for anim
 
+                VisualController.Instance.RemoveAllCardsInHand();  // TODO: remove this once we get more enemies spawning after you kill one
                 yield return ChangePhase(Phase.CONCLUDE, didWin: true);
             }
             else 
             {
+                VisualController.Instance.playerAnimator.SetBool("IsAttack", true);
+                yield return new WaitForSecondsRealtime(0.1f);  // wait for anim
+                VisualController.Instance.enemyAnimator.SetBool("IsHurt", true);
+                yield return new WaitForSecondsRealtime(0.4f);  // wait for anim
+                VisualController.Instance.enemyAnimator.SetBool("IsHurt", false);
+                VisualController.Instance.playerAnimator.SetBool("IsAttack", false);
+
                 yield return ChangePhase(Phase.ENEMY_TURN);
             }
         }

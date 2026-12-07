@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: 30a4153f04edfb390bb86c755420d263
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8378864595554991876
+    second: cutin-bubbles_0
+  - first:
+      213: 3767623667825491675
+    second: cutin-bubbles_1
+  - first:
+      213: 5005582417733572864
+    second: cutin-bubbles_2
+  - first:
+      213: -7889973636515667085
+    second: cutin-bubbles_3
+  - first:
+      213: -6655000082178874250
+    second: cutin-bubbles_4
+  - first:
+      213: -4910363201115189899
+    second: cutin-bubbles_5
+  - first:
+      213: 2963266668448378823
+    second: cutin-bubbles_6
+  - first:
+      213: -6426991363984039461
+    second: cutin-bubbles_7
+  - first:
+      213: -2643967414062282092
+    second: cutin-bubbles_8
+  - first:
+      213: -1221697492122914140
+    second: cutin-bubbles_9
+  - first:
+      213: -4023720994676712737
+    second: cutin-bubbles_10
+  - first:
+      213: -609826652075456728
+    second: cutin-bubbles_11
+  - first:
+      213: -8162282989706149988
+    second: cutin-bubbles_12
+  - first:
+      213: 7375467799669941350
+    second: cutin-bubbles_13
+  - first:
+      213: 2735583448521290107
+    second: cutin-bubbles_14
+  - first:
+      213: -250145945376478321
+    second: cutin-bubbles_15
+  - first:
+      213: -8975434696230920544
+    second: cutin-bubbles_16
+  - first:
+      213: 2272203852695428990
+    second: cutin-bubbles_17
+  - first:
+      213: 8616995426998386689
+    second: cutin-bubbles_18
+  - first:
+      213: -5865807395938352154
+    second: cutin-bubbles_19
+  - first:
+      213: -5749591783750293346
+    second: cutin-bubbles_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cutin-bubbles_0
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 896
+        width: 349
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ff62fd4f4b74470800000000000000
+      internalID: 8378864595554991876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_1
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 897
+        width: 221
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdeb710a3c9494430800000000000000
+      internalID: 3767623667825491675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_2
+      rect:
+        serializedVersion: 2
+        x: 1751
+        y: 971
+        width: 93
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00953fe20b6677540800000000000000
+      internalID: 5005582417733572864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_3
+      rect:
+        serializedVersion: 2
+        x: 2087
+        y: 915
+        width: 310
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373694cc7ce218290800000000000000
+      internalID: -7889973636515667085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_4
+      rect:
+        serializedVersion: 2
+        x: 2563
+        y: 883
+        width: 410
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67468895fa0b4a3a0800000000000000
+      internalID: -6655000082178874250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_5
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 863
+        width: 171
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d016f4fa2eadbb0800000000000000
+      internalID: -4910363201115189899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_6
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 811
+        width: 383
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfee9bb553af1920800000000000000
+      internalID: 2963266668448378823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_7
+      rect:
+        serializedVersion: 2
+        x: 3256
+        y: 883
+        width: 202
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd16a37f76dbec6a0800000000000000
+      internalID: -6426991363984039461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_8
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 830
+        width: 103
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a0c1f25adbe4bd0800000000000000
+      internalID: -2643967414062282092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_9
+      rect:
+        serializedVersion: 2
+        x: 1923
+        y: 767
+        width: 222
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a2370f8a98ab0fe0800000000000000
+      internalID: -1221697492122914140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_10
+      rect:
+        serializedVersion: 2
+        x: 3041
+        y: 816
+        width: 144
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda530de21fd828c0800000000000000
+      internalID: -4023720994676712737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_11
+      rect:
+        serializedVersion: 2
+        x: 3462
+        y: 713
+        width: 345
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8270a7414e57987f0800000000000000
+      internalID: -609826652075456728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_12
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 771
+        width: 93
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ff952dddeb9be80800000000000000
+      internalID: -8162282989706149988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_13
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 641
+        width: 477
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664a8ab03ecea5660800000000000000
+      internalID: 7375467799669941350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_14
+      rect:
+        serializedVersion: 2
+        x: 2339
+        y: 767
+        width: 114
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b71bc8617aeb6f520800000000000000
+      internalID: 2735583448521290107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_15
+      rect:
+        serializedVersion: 2
+        x: 2659
+        y: 719
+        width: 184
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ba4d7869d478cf0800000000000000
+      internalID: -250145945376478321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_16
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 627
+        width: 240
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae907a92b9d07380800000000000000
+      internalID: -8975434696230920544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_17
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 647
+        width: 185
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f5f298d5d788f10800000000000000
+      internalID: 2272203852695428990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_18
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 681
+        width: 138
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1008761afa7b59770800000000000000
+      internalID: 8616995426998386689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_19
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 640
+        width: 145
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e34c347047789ea0800000000000000
+      internalID: -5865807395938352154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cutin-bubbles_20
+      rect:
+        serializedVersion: 2
+        x: 3062
+        y: 667
+        width: 190
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e982f0e3cb85530b0800000000000000
+      internalID: -5749591783750293346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cutin-bubbles_0: 8378864595554991876
+      cutin-bubbles_1: 3767623667825491675
+      cutin-bubbles_10: -4023720994676712737
+      cutin-bubbles_11: -609826652075456728
+      cutin-bubbles_12: -8162282989706149988
+      cutin-bubbles_13: 7375467799669941350
+      cutin-bubbles_14: 2735583448521290107
+      cutin-bubbles_15: -250145945376478321
+      cutin-bubbles_16: -8975434696230920544
+      cutin-bubbles_17: 2272203852695428990
+      cutin-bubbles_18: 8616995426998386689
+      cutin-bubbles_19: -5865807395938352154
+      cutin-bubbles_2: 5005582417733572864
+      cutin-bubbles_20: -5749591783750293346
+      cutin-bubbles_3: -7889973636515667085
+      cutin-bubbles_4: -6655000082178874250
+      cutin-bubbles_5: -4910363201115189899
+      cutin-bubbles_6: 2963266668448378823
+      cutin-bubbles_7: -6426991363984039461
+      cutin-bubbles_8: -2643967414062282092
+      cutin-bubbles_9: -1221697492122914140
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

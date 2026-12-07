@@ -119,7 +119,7 @@ public class VisualController : MonoBehaviour
         {
             selectedCards.Remove(card);
             card.isSelected = false;
-            card.gameObject.GetComponent<Button>().image.color = Color.blue;
+            card.gameObject.GetComponent<Button>().image.color = Color.white;
         }
     }
 }

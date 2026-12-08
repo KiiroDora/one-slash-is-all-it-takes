@@ -19,16 +19,6 @@ public class HealthBar : MonoBehaviour
     {
         float fillAmount = (1f * GameController.Instance.enemy.maxEnemyHp - GameController.Instance.enemy.enemyHp) / GameController.Instance.enemy.maxEnemyHp;
         Debug.Log(fillAmount);
-
-        float shownFillAmount = 0f;
-        float timeElapsed = 0f;
-        while (shownFillAmount < fillAmount)
-        {
-            shownFillAmount = Mathf.Lerp(shownFillAmount, fillAmount, timeElapsed * 10);
-            fill.rectTransform.localScale = new Vector3(shownFillAmount, fill.rectTransform.localScale.y, fill.rectTransform.localScale.z);
-            timeElapsed += Time.deltaTime;
-        }
-
         fill.rectTransform.localScale = new Vector3(fillAmount, fill.rectTransform.localScale.y, fill.rectTransform.localScale.z);
         fill.color = fillAmount < 0 ? greenColor : redColor;
         hpText.text = GameController.Instance.enemy.enemyHp + " / " + GameController.Instance.enemy.maxEnemyHp;

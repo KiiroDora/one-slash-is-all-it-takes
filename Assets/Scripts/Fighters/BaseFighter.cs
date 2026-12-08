@@ -1,3 +1,5 @@
+using UnityEngine.Events;
+
 public class BaseFighter
 {
     public int baseDmg;

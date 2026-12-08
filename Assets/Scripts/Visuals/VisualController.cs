@@ -15,6 +15,8 @@ public class VisualController : MonoBehaviour
     public Animator enemyAnimator;
     public Animator spellAnimator;
 
+    public GameObject healthBar;
+
     public static VisualController Instance {get; private set;}
 
 
@@ -33,6 +35,16 @@ public class VisualController : MonoBehaviour
     void Start()
     {
         selectedCards = new();
+    }
+
+    public void ToggleHealthBar()
+    {
+        healthBar.SetActive(!healthBar.activeSelf);
+    }
+
+    public void EnableHealthBar()
+    {
+        healthBar.SetActive(true);
     }
 
     public void CreateCard(SpellCard card)

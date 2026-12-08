@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class GameController : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class GameController : MonoBehaviour
     public BaseEnemy enemy;
 
     public List<SpellCard> cards;
+
+    public UnityEvent OnEnemyGetHurt = new();
+    public UnityEvent OnPlayerGetHurt = new();
 
     public static GameController Instance {get; private set;}
 
@@ -66,9 +70,9 @@ public class GameController : MonoBehaviour
     {
         VisualController.Instance.InitializeCardsInHand();
 
-        enemy = new BaseEnemy(maxEnemyHp:5, baseDmg:1);
+        enemy = new BaseEnemy(enemyName: "Imp", maxEnemyHp:5, baseDmg:1);
         // TODO: load new enemy visual when one dies
-        // TODO: create enemy HP bar
+        VisualController.Instance.EnableHealthBar();
         
         Debug.Log("initialization complete");
 
@@ -107,6 +111,7 @@ public class GameController : MonoBehaviour
         VisualController.Instance.enemyAnimator.SetBool("IsAttack", false);
 
         bool result = player.GetHurt(enemy.baseDmg);
+        OnPlayerGetHurt.Invoke();  // for visuals
 
         if (!result)
         {
@@ -145,16 +150,18 @@ public class GameController : MonoBehaviour
 
             VisualController.Instance.selectedCards.Clear();
 
-            if (!enemy.GetHurt(currentDamage))
+            bool didSurvive = enemy.GetHurt(currentDamage);
+            OnEnemyGetHurt.Invoke();  // for visuals
+
+            if (!didSurvive) 
             {
-                int overkillAmount = currentDamage - enemy.enemyHp;
-                if (overkillAmount <= 0)
+                if (enemy.enemyHp == 0)
                 {
                     Debug.Log("Killed enemy (no overkill)");
                 }
                 else 
                 {
-                    Debug.Log("Overkill by: " + overkillAmount);
+                    Debug.Log("Overkill by: " + enemy.enemyHp);
                 }
                 
                 yield return new WaitForSecondsRealtime(0.5f);  // wait for anim

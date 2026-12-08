@@ -1,5 +1,6 @@
 public class PlayerFighter : BaseFighter
 {
+
     public override bool GetHurt(int dmg)
     {
         if (GameController.Instance.cards.Count < dmg)  // if player has less cards than dmg, gameover

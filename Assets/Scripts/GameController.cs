@@ -90,7 +90,7 @@ public class GameController : MonoBehaviour
         if (turnCount > 1)
         {
             Debug.Log("Turn " + turnCount);
-            VisualController.Instance.CreateCard(new AddCard(Random.Range(2, 5)));  // TODO: add decks and drawing
+            VisualController.Instance.CreateCard(new AddCard(Random.Range(10, 15)));  // TODO: add decks and drawing
             VisualController.Instance.CreateCard(new SubstractCard(Random.Range(2, 5)));
             VisualController.Instance.CreateCard(new MultiplyCard(Random.Range(1, 2)));
         }

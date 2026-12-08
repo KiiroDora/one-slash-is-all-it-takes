@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -47,6 +49,19 @@ public class VisualController : MonoBehaviour
         healthBar.SetActive(true);
     }
 
+    public IEnumerator LerpFloat(float start, float target, float duration, Action<float> callback)
+    {
+        float time = 0;
+
+        while (time < duration)
+        {
+            start = Mathf.Lerp(start, target, time / duration);
+            time += Time.deltaTime;
+            callback.Invoke(start);
+            yield return null;
+        }
+    }
+
     public void CreateCard(SpellCard card)
     {
         GameController.Instance.cards.Add(card);
@@ -70,11 +85,11 @@ public class VisualController : MonoBehaviour
 
     public void InitializeCardsInHand()  // TODO: replace with draw 5 from deck when deck system is implemented
     {
-        CreateCard(new AddCard(Random.Range(2, 5)));
-        CreateCard(new AddCard(Random.Range(2, 5)));
-        CreateCard(new MultiplyCard(Random.Range(1, 2)));
-        CreateCard(new DivideCard(Random.Range(1, 2)));
-        CreateCard(new SubstractCard(Random.Range(2, 5)));
+        CreateCard(new AddCard(UnityEngine.Random.Range(2, 5)));
+        CreateCard(new AddCard(UnityEngine.Random.Range(2, 5)));
+        CreateCard(new MultiplyCard(UnityEngine.Random.Range(1, 2)));
+        CreateCard(new DivideCard(UnityEngine.Random.Range(1, 2)));
+        CreateCard(new SubstractCard(UnityEngine.Random.Range(2, 5)));
     }
 
     public void RemoveCard(SpellCard card)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,14 +11,21 @@ public class VisualController : MonoBehaviour
     public GameObject cardPrefab;
     public Transform playerHand;
 
+    public GameObject submitButton;
+
     public int maxSelectableCards = 3;
     public List<SpellCard> selectedCards;
+    public TMP_Text selectedCardCountText;
 
     public Animator playerAnimator;
     public Animator enemyAnimator;
     public Animator spellAnimator;
 
     public GameObject healthBar;
+    public GameObject damageTextObject;
+
+    public TMP_Text baseDamageText;
+    public TMP_Text totalDamageText;
 
     public static VisualController Instance {get; private set;}
 
@@ -37,16 +45,26 @@ public class VisualController : MonoBehaviour
     void Start()
     {
         selectedCards = new();
+        baseDamageText.text = "ATK: " + GameController.Instance.player.baseDmg;
     }
 
-    public void ToggleHealthBar()
+    public void DisableHealthBar()
     {
-        healthBar.SetActive(!healthBar.activeSelf);
+        healthBar.SetActive(false);
     }
 
     public void EnableHealthBar()
     {
         healthBar.SetActive(true);
+    }
+
+    public void DisableSubmitButton()
+    {
+        submitButton.SetActive(false);
+    }
+    public void EnableSubmitButton()
+    {
+        submitButton.SetActive(true);
     }
 
     public IEnumerator LerpFloat(float start, float target, float duration, Action<float> callback)
@@ -65,9 +83,11 @@ public class VisualController : MonoBehaviour
     public void CreateCard(SpellCard card)
     {
         GameController.Instance.cards.Add(card);
+        
         GameObject cardObject = Instantiate(cardPrefab, playerHand);
         card.gameObject = cardObject;  // linking card class and gameobject in this way
-        Button cardButton = cardObject.AddComponent<Button>();
+        
+        Button cardButton = cardObject.GetComponent<Button>();
 
         cardObject.GetComponentInChildren<TMP_Text>().text = card.cardType.ToString().Substring(0, 3).ToUpper() + " " + card.powerLevel;
 
@@ -127,11 +147,31 @@ public class VisualController : MonoBehaviour
             return;
         }
 
+        if (GameController.Instance.currentPhase != GameController.Phase.PLAYER_TURN)
+        {
+            Debug.Log("can't select cards outside of player turn");
+            return;
+        }
+
         if(selectedCards.Count < maxSelectableCards) 
         {
             selectedCards.Add(card);
+
+            UpdateSelectableCardText();
+            totalDamageText.text = "TOTAL: " + GameController.Instance.CalculateTotalCardDamage(removeCards: false);
+
             card.isSelected = true;
             card.gameObject.GetComponent<Button>().image.color = Color.red;
+
+            if(selectedCards.Count >= maxSelectableCards)
+            {
+                List<SpellCard> nonSelectedCards = GameController.Instance.cards.FindAll(card => !card.isSelected);
+                foreach (SpellCard nonSelectedCard in nonSelectedCards)
+                {
+                    nonSelectedCard.gameObject.GetComponent<Button>().interactable = false;
+                }
+                EnableSubmitButton();
+            }
         }
 
         else
@@ -144,9 +184,76 @@ public class VisualController : MonoBehaviour
     {
         if(selectedCards.Count > 0) 
         {
+            if(selectedCards.Count >= maxSelectableCards)
+            {
+                List<SpellCard> nonSelectedCards = GameController.Instance.cards.FindAll(card => !card.isSelected);
+                foreach (SpellCard nonSelectedCard in nonSelectedCards)
+                {
+                    nonSelectedCard.gameObject.GetComponent<Button>().interactable = true;
+                }
+                DisableSubmitButton();
+            }
+
             selectedCards.Remove(card);
+            
+            UpdateSelectableCardText();
+            totalDamageText.text = "TOTAL: " + GameController.Instance.CalculateTotalCardDamage(removeCards: false);
+
             card.isSelected = false;
             card.gameObject.GetComponent<Button>().image.color = Color.white;
+        }
+    }
+
+    public void EnableAllCardButtons()
+    {
+        foreach (SpellCard card in GameController.Instance.cards)
+        {
+            card.gameObject.GetComponent<Button>().interactable = true;
+        }
+    }
+
+    public void DisableAllCardButtons()
+    {
+        foreach (SpellCard card in GameController.Instance.cards)
+        {
+            card.gameObject.GetComponent<Button>().interactable = false;
+        }
+    }
+
+    public void GenerateDamageText(int damage)
+    {
+        TMP_Text damageText = damageTextObject.GetComponentInChildren<TMP_Text>();
+        damageTextObject.SetActive(true);
+
+        string damageString;
+        if (damage == 0)
+        {
+            damageText.color = Color.white;
+            damageString = damage.ToString();
+        }
+        else 
+        {
+            damageText.color = damage > 0 ? Color.red : Color.green;
+            damageString = damage > 0 ? "-" + damage : "+" + Mathf.Abs(damage);
+        }
+        
+        damageText.GetComponentInChildren<TMP_Text>().text = damageString;
+    }
+
+    public void DisableDamageText()
+    {
+        damageTextObject.SetActive(false);
+    }
+
+    public void UpdateSelectableCardText()
+    {
+        if (selectedCards.Count == maxSelectableCards)
+        {
+            selectedCardCountText.text = "STANDBY";
+        }
+        else
+        {
+            selectedCardCountText.text = maxSelectableCards - selectedCards.Count + " More Cards";
         }
     }
 }

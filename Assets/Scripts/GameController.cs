@@ -6,16 +6,16 @@ using UnityEngine.Events;
 public class GameController : MonoBehaviour
 {
     public enum Phase {INITIALIZE, PLAYER_TURN, ENEMY_TURN, CONCLUDE};
-    private Phase currentPhase;
+    public Phase currentPhase;
 
-    int turnCount;
+    public int turnCount;
 
     public PlayerFighter player;
     public BaseEnemy enemy;
 
     public List<SpellCard> cards;
 
-    public UnityEvent OnEnemyGetHurt = new();
+    public UnityAction<int> OnEnemyGetHurt;
     public UnityEvent OnPlayerGetHurt = new();
 
     public static GameController Instance {get; private set;}
@@ -85,7 +85,7 @@ public class GameController : MonoBehaviour
     {
         Debug.Log("PLAYER TURN");
 
-        yield return new WaitForSeconds(0.5f);  // wait for anim
+        yield return new WaitForSeconds(0.5f);  // wait for turn count anim
 
         if (turnCount > 1)
         {
@@ -95,6 +95,9 @@ public class GameController : MonoBehaviour
             VisualController.Instance.CreateCard(new MultiplyCard(Random.Range(1, 2)));
         }
         turnCount++;
+
+        yield return new WaitForSeconds(0.5f);  // wait for card draw anim
+        VisualController.Instance.UpdateSelectableCardText();
 
         // TODO: Visuals -> update base dmg and enemy hp
     }
@@ -138,20 +141,17 @@ public class GameController : MonoBehaviour
             Debug.Log("Not Enough Cards Selected.");
             yield return null;
         }
-
+        
         else 
         {
-            int currentDamage = player.baseDmg;
-            foreach (SpellCard card in VisualController.Instance.selectedCards)
-            {
-                currentDamage = card.ProcessCard(currentDamage);
-                VisualController.Instance.RemoveCard(card);
-            }
+            VisualController.Instance.DisableSubmitButton();
+            VisualController.Instance.EnableAllCardButtons();
 
+            int damage = CalculateTotalCardDamage(removeCards: true);
+            bool didSurvive = enemy.GetHurt(damage);
+            OnEnemyGetHurt.Invoke(damage);  // for visuals
+            
             VisualController.Instance.selectedCards.Clear();
-
-            bool didSurvive = enemy.GetHurt(currentDamage);
-            OnEnemyGetHurt.Invoke();  // for visuals
 
             if (!didSurvive) 
             {
@@ -167,6 +167,7 @@ public class GameController : MonoBehaviour
                 yield return new WaitForSecondsRealtime(0.5f);  // wait for anim
 
                 VisualController.Instance.RemoveAllCardsInHand();  // TODO: remove this once we get more enemies spawning after you kill one
+
                 yield return ChangePhase(Phase.CONCLUDE, didWin: true);
             }
             else 
@@ -180,11 +181,27 @@ public class GameController : MonoBehaviour
                 yield return new WaitForSecondsRealtime(0.4f);  // wait for anim
                 VisualController.Instance.enemyAnimator.SetBool("IsHurt", false);
                 VisualController.Instance.playerAnimator.SetBool("IsAttack", false);
-                
+                yield return new WaitForSecondsRealtime(0.5f);  // wait for text anim to finish
+                VisualController.Instance.DisableDamageText();
 
                 yield return ChangePhase(Phase.ENEMY_TURN);
             }
         }
+    }
+
+    public int CalculateTotalCardDamage(bool removeCards = true)
+    {
+        int currentDamage = player.baseDmg;
+        foreach (SpellCard card in VisualController.Instance.selectedCards)
+        {
+            currentDamage = card.ProcessCard(currentDamage);
+            if (removeCards) 
+            {
+                VisualController.Instance.RemoveCard(card); 
+            }
+        }
+
+        return currentDamage;
     }
 
     public void RunSubmitCards()

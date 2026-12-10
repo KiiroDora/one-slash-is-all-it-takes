@@ -20,6 +20,16 @@ public class VisualController : MonoBehaviour
     public Animator playerAnimator;
     public Animator enemyAnimator;
     public Animator spellAnimator;
+    public Animator cutinAnimator;
+    public Animator overkillAnimator;
+    public GameObject cinemaCanvas;
+
+    public Image playerCutinImage;
+    public Image enemyCutinImage;
+    public Sprite playerWinCutinSprite;
+    public Sprite playerLoseCutinSprite;
+    public Sprite enemyWinCutinSprite;
+    public Sprite enemyLoseCutinSprite;
 
     public GameObject healthBar;
     public GameObject damageTextObject;
@@ -254,6 +264,20 @@ public class VisualController : MonoBehaviour
         else
         {
             selectedCardCountText.text = maxSelectableCards - selectedCards.Count + " More Cards";
+        }
+    }
+
+    public void SetCutInSprites (bool didWin)
+    {
+        if (didWin)
+        {
+            playerCutinImage.sprite = playerWinCutinSprite;
+            enemyCutinImage.sprite = enemyLoseCutinSprite;
+        }
+        else
+        {
+            playerCutinImage.sprite = playerLoseCutinSprite;
+            enemyCutinImage.sprite = enemyWinCutinSprite;
         }
     }
 }

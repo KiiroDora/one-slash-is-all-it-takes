@@ -7,4 +7,5 @@ public class BaseFighter
     {
         return true;
     }
+
 }

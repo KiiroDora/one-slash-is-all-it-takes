@@ -90,7 +90,7 @@ public class GameController : MonoBehaviour
         if (turnCount > 1)
         {
             Debug.Log("Turn " + turnCount);
-            VisualController.Instance.CreateCard(new AddCard(Random.Range(10, 15)));  // TODO: add decks and drawing
+            VisualController.Instance.CreateCard(new AddCard(Random.Range(1, 2)));  // TODO: add decks and drawing
             VisualController.Instance.CreateCard(new SubstractCard(Random.Range(2, 5)));
             VisualController.Instance.CreateCard(new MultiplyCard(Random.Range(1, 2)));
         }
@@ -106,23 +106,38 @@ public class GameController : MonoBehaviour
     {
         Debug.Log("ENEMY TURN");
 
-        VisualController.Instance.enemyAnimator.SetBool("IsAttack", true);
-        yield return new WaitForSeconds(0.65f);  // wait for anim
-        VisualController.Instance.playerAnimator.SetBool("IsHurt", true);
-        yield return new WaitForSeconds(0.4f);  // wait for anim
-        VisualController.Instance.playerAnimator.SetBool("IsHurt", false);
-        VisualController.Instance.enemyAnimator.SetBool("IsAttack", false);
-
-        bool result = player.GetHurt(enemy.baseDmg);
+        bool didSurvive = player.GetHurt(enemy.baseDmg);
         OnPlayerGetHurt.Invoke();  // for visuals
 
-        if (!result)
+        if (!didSurvive)
         {
+            VisualController.Instance.SetCutInSprites(didWin:false);
+            VisualController.Instance.cinemaCanvas.SetActive(true);
+            VisualController.Instance.cutinAnimator.SetBool("IsOver", false);
+            yield return new WaitForSecondsRealtime(3f);  // wait for cut-in
+            VisualController.Instance.cutinAnimator.SetBool("IsOver", true);
+            VisualController.Instance.overkillAnimator.gameObject.SetActive(true);
+            yield return new WaitForSecondsRealtime(0.1f);  // wait for cut-in wrap up
+            VisualController.Instance.overkillAnimator.Play("Imp1 Intro");
+            yield return new WaitForSecondsRealtime(2f);
+            VisualController.Instance.overkillAnimator.Play("Imp1 Stab");
+            yield return new WaitForSecondsRealtime(5f); 
+            VisualController.Instance.overkillAnimator.gameObject.SetActive(false);
+            VisualController.Instance.cinemaCanvas.SetActive(false);
+            yield return new WaitForSecondsRealtime(0.2f); 
+            
             yield return ChangePhase(Phase.CONCLUDE, didWin: false);
         }
         else 
         {
+            VisualController.Instance.enemyAnimator.SetBool("IsAttack", true);
+            yield return new WaitForSeconds(0.65f);  // wait for anim
+            VisualController.Instance.playerAnimator.SetBool("IsHurt", true);
+            yield return new WaitForSeconds(0.4f);  // wait for anim
+            VisualController.Instance.playerAnimator.SetBool("IsHurt", false);
+            VisualController.Instance.enemyAnimator.SetBool("IsAttack", false);
             Debug.Log("You lost cards!");
+
             yield return ChangePhase(Phase.PLAYER_TURN);
         }
     }
@@ -149,7 +164,6 @@ public class GameController : MonoBehaviour
 
             int damage = CalculateTotalCardDamage(removeCards: true);
             bool didSurvive = enemy.GetHurt(damage);
-            OnEnemyGetHurt.Invoke(damage);  // for visuals
             
             VisualController.Instance.selectedCards.Clear();
 
@@ -164,7 +178,23 @@ public class GameController : MonoBehaviour
                     Debug.Log("Overkill by: " + enemy.enemyHp);
                 }
                 
-                yield return new WaitForSecondsRealtime(0.5f);  // wait for anim
+                // TODO: change placeholder enemy overkill anims with player overkill anims
+                VisualController.Instance.SetCutInSprites(didWin:true);
+                VisualController.Instance.cinemaCanvas.SetActive(true);
+                VisualController.Instance.cutinAnimator.SetBool("IsOver", false);
+                yield return new WaitForSecondsRealtime(3f);  // wait for cut-in
+                VisualController.Instance.cutinAnimator.SetBool("IsOver", true);
+                VisualController.Instance.overkillAnimator.gameObject.SetActive(true);
+                yield return new WaitForSecondsRealtime(0.1f);  // wait for cut-in wrap up
+                VisualController.Instance.overkillAnimator.Play("Imp1 Intro");
+                yield return new WaitForSecondsRealtime(2f);
+                VisualController.Instance.overkillAnimator.Play("Imp1 Stab");
+                yield return new WaitForSecondsRealtime(5f); 
+                VisualController.Instance.overkillAnimator.gameObject.SetActive(false);
+                VisualController.Instance.cinemaCanvas.SetActive(false);
+                yield return new WaitForSecondsRealtime(0.2f); 
+
+                OnEnemyGetHurt.Invoke(damage);  // for healthbar visuals
 
                 VisualController.Instance.RemoveAllCardsInHand();  // TODO: remove this once we get more enemies spawning after you kill one
 
@@ -178,6 +208,7 @@ public class GameController : MonoBehaviour
                 yield return new WaitForSecondsRealtime(0.2f); 
                 VisualController.Instance.spellAnimator.SetInteger("Fire", 0);
                 VisualController.Instance.enemyAnimator.SetBool("IsHurt", true);
+                OnEnemyGetHurt.Invoke(damage);  // for healthbar visuals
                 yield return new WaitForSecondsRealtime(0.4f);  // wait for anim
                 VisualController.Instance.enemyAnimator.SetBool("IsHurt", false);
                 VisualController.Instance.playerAnimator.SetBool("IsAttack", false);

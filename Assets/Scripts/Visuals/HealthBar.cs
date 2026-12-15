@@ -20,7 +20,7 @@ public class HealthBar : MonoBehaviour
     {
         BaseEnemy enemy = GameController.Instance.enemy;
 
-        if (GameController.Instance.turnCount <= 0)
+        if (GameController.Instance.turnCount <= 1)
         {
             enemyLabelText.text = enemy.enemyName;
             hpText.text = enemy.enemyHp + " / " + enemy.maxEnemyHp;

@@ -12,6 +12,7 @@ public class GameController : MonoBehaviour
 
     public PlayerFighter player;
     public BaseEnemy enemy;
+    public List<BaseEnemyScriptableObject> enemyPool;
 
     public List<SpellCard> cards;
 
@@ -69,15 +70,24 @@ public class GameController : MonoBehaviour
     public IEnumerator Initialize()
     {
         VisualController.Instance.InitializeCardsInHand();
+        turnCount = 1;
+        // TODO: reset all other necessary variables
 
-        enemy = new BaseEnemy(enemyName: "Imp", maxEnemyHp:5, baseDmg:1);
-        // TODO: load new enemy visual when one dies
+        // TODO: make a proper selection from the pool instead of complete random
+        if(enemy == null)
+        {
+            enemy = new BaseEnemy(enemyPool[0]);
+        }
+        else
+        {
+            enemy = new BaseEnemy(enemyPool[Random.Range(1, enemyPool.Count)]);
+        }
+        
+        VisualController.Instance.InitializeEnemyVisuals(enemy.baseObject.sprites);
         VisualController.Instance.EnableHealthBar();
         
         Debug.Log("initialization complete");
 
-        turnCount = 1;
-        // TODO: reset all other necessary variables
         return ChangePhase(Phase.PLAYER_TURN);
     }
 
@@ -98,8 +108,6 @@ public class GameController : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);  // wait for card draw anim
         VisualController.Instance.UpdateSelectableCardText();
-
-        // TODO: Visuals -> update base dmg and enemy hp
     }
 
     public IEnumerator EnemyTurn()
@@ -144,9 +152,17 @@ public class GameController : MonoBehaviour
 
     public IEnumerator Conclude(bool didWin)
     {
-        string winlose = didWin ? "WON" : "LOST";
-        Debug.Log("YOU " + winlose);
-        return null;
+        if (didWin)
+        {
+            Debug.Log("YOU KILLED THE ENEMY");
+            // TODO: update anything we need to keep track of like overkill amount and whatever it affects, enemy kill count etc.
+            yield return ChangePhase(Phase.INITIALIZE);
+        }
+        else
+        {
+            Debug.Log("YOU GOT OWNEDDDD");
+            yield return null;
+        }
     }
 
     public IEnumerator SubmitCards()
@@ -178,7 +194,7 @@ public class GameController : MonoBehaviour
                     Debug.Log("Overkill by: " + enemy.enemyHp);
                 }
                 
-                // TODO: change placeholder enemy overkill anims with player overkill anims
+                // TODO: make a separate controller script for animations
                 VisualController.Instance.SetCutInSprites(didWin:true);
                 VisualController.Instance.cinemaCanvas.SetActive(true);
                 VisualController.Instance.cutinAnimator.SetBool("IsOver", false);
@@ -186,16 +202,21 @@ public class GameController : MonoBehaviour
                 VisualController.Instance.cutinAnimator.SetBool("IsOver", true);
                 VisualController.Instance.overkillAnimator.gameObject.SetActive(true);
                 yield return new WaitForSecondsRealtime(0.1f);  // wait for cut-in wrap up
-                VisualController.Instance.overkillAnimator.Play("Imp1 Intro");
-                yield return new WaitForSecondsRealtime(2f);
-                VisualController.Instance.overkillAnimator.Play("Imp1 Stab");
-                yield return new WaitForSecondsRealtime(5f); 
+                VisualController.Instance.overkillAnimator.Play("Lightning Intro");
+                yield return new WaitForSecondsRealtime(1.2f);
+                VisualController.Instance.overkillAnimator.Play("Lightning Action");
+                yield return new WaitForSecondsRealtime(3.5f); 
                 VisualController.Instance.overkillAnimator.gameObject.SetActive(false);
                 VisualController.Instance.cinemaCanvas.SetActive(false);
                 yield return new WaitForSecondsRealtime(0.2f); 
 
                 OnEnemyGetHurt.Invoke(damage);  // for healthbar visuals
+                VisualController.Instance.enemyAnimator.SetBool("IsHurt", true);  // TODO: replace with dead animation or wipe out sprite
 
+                yield return new WaitForSecondsRealtime(2f); 
+
+                VisualController.Instance.enemyAnimator.SetBool("IsHurt", false);
+                VisualController.Instance.DisableHealthBar();
                 VisualController.Instance.RemoveAllCardsInHand();  // TODO: remove this once we get more enemies spawning after you kill one
 
                 yield return ChangePhase(Phase.CONCLUDE, didWin: true);

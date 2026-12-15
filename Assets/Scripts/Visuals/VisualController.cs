@@ -24,6 +24,7 @@ public class VisualController : MonoBehaviour
     public Animator overkillAnimator;
     public GameObject cinemaCanvas;
 
+    public Image[] enemyBattleImages;
     public Image playerCutinImage;
     public Image enemyCutinImage;
     public Sprite playerWinCutinSprite;
@@ -87,6 +88,15 @@ public class VisualController : MonoBehaviour
             time += Time.deltaTime;
             callback.Invoke(start);
             yield return null;
+        }
+    }
+
+    // sets all enemy sprites to the sprite set on the scriptableobject. 0 -> idle, 1 -> hurt, 2 -> attack
+    public void InitializeEnemyVisuals(Sprite[] sprites)  
+    {
+        for (int i = 0; i < enemyBattleImages.Length; i++)
+        {
+           enemyBattleImages[i].sprite = sprites[i];
         }
     }
 

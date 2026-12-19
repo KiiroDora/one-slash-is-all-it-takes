@@ -102,7 +102,7 @@ public class VisualController : MonoBehaviour
 
     public void CreateCard(SpellCard card)
     {
-        GameController.Instance.cards.Add(card);
+        GameController.Instance.handCards.Add(card);
         
         GameObject cardObject = Instantiate(cardPrefab, playerHand);
         card.gameObject = cardObject;  // linking card class and gameobject in this way
@@ -135,13 +135,13 @@ public class VisualController : MonoBehaviour
     public void RemoveCard(SpellCard card)
     {
         GameObject cardToRemove = card.gameObject;
-        GameController.Instance.cards.Remove(card);
+        GameController.Instance.handCards.Remove(card);
         Destroy(cardToRemove);
     }
 
     public void RemoveCardsRange(int startIndex, int endIndex)
     {
-        List<SpellCard> cards = new(GameController.Instance.cards);
+        List<SpellCard> cards = new(GameController.Instance.handCards);
         
         for (int i = startIndex; i < endIndex; i++)
         {
@@ -152,7 +152,7 @@ public class VisualController : MonoBehaviour
 
     public void RemoveAllCardsInHand()
     {
-        List<SpellCard> cards = new(GameController.Instance.cards);
+        List<SpellCard> cards = new(GameController.Instance.handCards);
         foreach (SpellCard card in cards) 
         {
             RemoveCard(card);
@@ -161,7 +161,7 @@ public class VisualController : MonoBehaviour
 
     public void SelectCard(SpellCard card)
     {
-        if (!GameController.Instance.cards.Contains(card))
+        if (!GameController.Instance.handCards.Contains(card))
         {
             Debug.Log("hangi kart amk");
             return;
@@ -185,7 +185,7 @@ public class VisualController : MonoBehaviour
 
             if(selectedCards.Count >= maxSelectableCards)
             {
-                List<SpellCard> nonSelectedCards = GameController.Instance.cards.FindAll(card => !card.isSelected);
+                List<SpellCard> nonSelectedCards = GameController.Instance.handCards.FindAll(card => !card.isSelected);
                 foreach (SpellCard nonSelectedCard in nonSelectedCards)
                 {
                     nonSelectedCard.gameObject.GetComponent<Button>().interactable = false;
@@ -206,7 +206,7 @@ public class VisualController : MonoBehaviour
         {
             if(selectedCards.Count >= maxSelectableCards)
             {
-                List<SpellCard> nonSelectedCards = GameController.Instance.cards.FindAll(card => !card.isSelected);
+                List<SpellCard> nonSelectedCards = GameController.Instance.handCards.FindAll(card => !card.isSelected);
                 foreach (SpellCard nonSelectedCard in nonSelectedCards)
                 {
                     nonSelectedCard.gameObject.GetComponent<Button>().interactable = true;
@@ -226,7 +226,7 @@ public class VisualController : MonoBehaviour
 
     public void EnableAllCardButtons()
     {
-        foreach (SpellCard card in GameController.Instance.cards)
+        foreach (SpellCard card in GameController.Instance.handCards)
         {
             card.gameObject.GetComponent<Button>().interactable = true;
         }
@@ -234,7 +234,7 @@ public class VisualController : MonoBehaviour
 
     public void DisableAllCardButtons()
     {
-        foreach (SpellCard card in GameController.Instance.cards)
+        foreach (SpellCard card in GameController.Instance.handCards)
         {
             card.gameObject.GetComponent<Button>().interactable = false;
         }

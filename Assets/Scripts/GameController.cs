@@ -14,7 +14,11 @@ public class GameController : MonoBehaviour
     public BaseEnemy enemy;
     public List<BaseEnemyScriptableObject> enemyPool;
 
-    public List<SpellCard> cards;
+    public List<SpellCard> handCards;
+    public List<SpellCard> deckCards;
+
+    public int drawCount = 3;
+    public int maxHandSize = 5;
 
     public UnityAction<int> OnEnemyGetHurt;
     public UnityEvent OnPlayerGetHurt = new();
@@ -36,10 +40,50 @@ public class GameController : MonoBehaviour
 
     void Start()
     {
-        cards = new();
+        handCards = new();
+        GenerateDeck();
+
         player = new PlayerFighter(baseDmg:1);
 
         StartCoroutine(ChangePhase(Phase.INITIALIZE));
+    }
+
+    public void GenerateDeck()
+    {
+        deckCards = new();
+
+        for (int i = 0; i < 24; i++)
+        {
+            deckCards.Add(new AddCard(Random.Range(1, 10)));
+        }
+        for (int i = 0; i < 5; i++)
+        {
+            deckCards.Add(new MultiplyCard(Random.Range(1, 3)));
+        }
+        for (int i = 0; i < 5; i++)
+        {
+            deckCards.Add(new DivideCard(Random.Range(1, 3)));
+        }
+        for (int i = 0; i < 6; i++)
+        {
+            deckCards.Add(new SubstractCard(Random.Range(1, 10)));
+        }
+
+        ShuffleDeck();
+
+        foreach (SpellCard card in deckCards)
+        {
+            Debug.Log("Card " + deckCards.IndexOf(card) + " -> " + card.cardType + " " + card.powerLevel);
+        }
+    }
+
+    public void ShuffleDeck()
+    {
+        for (int i = deckCards.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);  // pick a random index between current iteration and the first card's index
+            (deckCards[j], deckCards[i]) = (deckCards[i], deckCards[j]);  // swap that card and the card at the current iteration index 
+        }
     }
 
     public IEnumerator ChangePhase(Phase phase, bool didWin = false)
@@ -69,7 +113,6 @@ public class GameController : MonoBehaviour
 
     public IEnumerator Initialize()
     {
-        VisualController.Instance.InitializeCardsInHand();
         turnCount = 1;
         // TODO: reset all other necessary variables
 
@@ -81,6 +124,14 @@ public class GameController : MonoBehaviour
         else
         {
             enemy = new BaseEnemy(enemyPool[Random.Range(1, enemyPool.Count)]);
+        }
+
+        for (int i = handCards.Count; i < maxHandSize; i++)  // draw cards until we have a full hand
+        {
+            Debug.Log("Drew " + deckCards[i].cardType + " " + deckCards[i].powerLevel);
+                
+            VisualController.Instance.CreateCard(deckCards[i]);
+            deckCards.Remove(deckCards[i]);
         }
         
         VisualController.Instance.InitializeEnemyVisuals(enemy.baseObject.sprites);
@@ -100,9 +151,14 @@ public class GameController : MonoBehaviour
         if (turnCount > 1)
         {
             Debug.Log("Turn " + turnCount);
-            VisualController.Instance.CreateCard(new AddCard(Random.Range(1, 2)));  // TODO: add decks and drawing
-            VisualController.Instance.CreateCard(new SubstractCard(Random.Range(2, 5)));
-            VisualController.Instance.CreateCard(new MultiplyCard(Random.Range(1, 2)));
+
+            for (int i = 0; i < drawCount; i++)  // draw cards for the given draw count
+            {
+                Debug.Log("Drew " + deckCards[i].cardType + " " + deckCards[i].powerLevel);
+
+                VisualController.Instance.CreateCard(deckCards[i]);
+                deckCards.Remove(deckCards[i]);
+            }
         }
         turnCount++;
 
@@ -217,7 +273,6 @@ public class GameController : MonoBehaviour
 
                 VisualController.Instance.enemyAnimator.SetBool("IsHurt", false);
                 VisualController.Instance.DisableHealthBar();
-                VisualController.Instance.RemoveAllCardsInHand();  // TODO: remove this once we get more enemies spawning after you kill one
 
                 yield return ChangePhase(Phase.CONCLUDE, didWin: true);
             }
@@ -264,7 +319,7 @@ public class GameController : MonoBehaviour
     public void SnitchCards()  // debug function to see if card gameobject and card list is synced
     {
         Debug.Log("Current Hand:\n");
-        foreach (SpellCard card in cards)
+        foreach (SpellCard card in handCards)
         {
             Debug.Log("- " + card.cardType + " " + card.powerLevel);
         }
